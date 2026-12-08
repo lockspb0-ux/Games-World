@@ -1,0 +1,274 @@
+:root {
+    --bg: #0b0f1a;
+    --surface: #151b2e;
+    --surface-2: #1e2742;
+    --primary: #00ccff;
+    --secondary: #5900ff;
+    --text: #acacac;
+    --muted: #9aa5c4;
+}
+
+body{
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    
+}
+nav table{
+    width: 100%;
+    border-bottom: 1px solid #000000;
+    background: linear-gradient(0deg, rgb(89, 0, 255), rgb(0, 204, 255));
+}
+nav img{
+    height: 80px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+nav div.top-row{
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+nav img.logo{
+    margin-left: 100px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+nav button.Button-Photo{ 
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: 15px;
+
+}
+nav button.sign-button{
+    margin-left: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    vertical-align: top;
+    margin-top: 10px;
+    user-select: none;
+}
+
+nav button.sign-button.signed-in {
+    border: none;
+    padding: 0;
+    background: none;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: default;
+   margin-top: -1px;
+}
+
+nav button.sign-button.signed-in img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    
+}
+
+nav div.bottom-row{
+    
+    margin-right: 10px;
+}
+
+
+nav button.Button-Word {
+    position: relative;
+    border: none;
+    margin-top: 20px;
+    font-size: 20px;
+    background: none;
+    color: var(--text);
+    font-family: "Orbitron", sans-serif;
+    user-select: none;
+
+    background-image: linear-gradient(white, white);
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 0% 1px;
+
+    transition: background-size 0.3s ease, color 0.5s ease, font-size 0.5s ease;
+}
+
+h1 {
+    color: var(--primary);
+    text-shadow: 0 0 12px rgba(0, 204, 255, 0.6);
+    user-select: none;
+}
+
+nav button.Button-Word::before,
+nav button.Button-Word::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 0;
+    background-color: white;
+    transition: height 0.3s ease;
+}
+
+nav button.Button-Word::before { left: 0; }
+nav button.Button-Word::after  { right: 0; }
+
+nav button.Button-Word:hover {
+    background-size: 100% 1px;
+    font-size: 30px;
+    color: white;
+}
+
+nav button.Button-Word:hover::before,
+nav button.Button-Word:hover::after {
+    height: 100%;
+    transition: height 0.3s ease 0.3s;
+}
+nav button.Button-Photo img{
+  width: 30px;
+  height: 30px;
+}
+
+/* صندوق الكروت */
+.cards-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    direction: rtl;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+
+    border-radius: 12px;
+    background-color: var(--surface);
+    box-shadow: none;
+}
+
+/* الكارت */
+.card {
+    background: #1e2742;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: var(--surface-2);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    height: 100%;
+    box-sizing: border-box;
+    
+}
+
+/* الصورة */
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* العنوان */
+.card h3 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+/* الشرح */
+.card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* التاريخ */
+.card .meta {
+    display: block;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+    color: var(--muted);
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+/* رابط الكارت */
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card:hover {
+    border-color: var(--primary);
+}
+
+.sorry{
+    
+    font-size: 24px;
+    color: #ff0000;
+}
+
+.Video-Show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer{
+    color: var(--muted);
+    border-top: 1px solid var(--secondary);
+    padding: 20px;
+    text-align: center;
+    user-select: none;
+}
+
+/* زرار الشورط */
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    vertical-align: top;
+}
+
+/* المستطيل الصغير */
+.settings-panel {
+    position: fixed;
+    top: 80px;
+    right: 0;
+    width: 200px;
+    padding: 15px;
+    background-color: #151b2e;
+    color: white;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.4);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+/* لما يتفتح */
+.settings-panel.open {
+    transform: translateX(0);
+}
+
+.settings-panel h4 {
+    margin: 0 0 12px;
+}
+
+.settings-panel label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.settings-panel input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+}
