@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="My Website :D">
+
+        <!--Web Version-->
+        <meta name="version" content="v1.0">
+
+        <title>Games World</title>
+        <!--Fontl Link-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <!--Styel File-->
+        <link rel="stylesheet" href="style.Css">
+        <link rel="icon" href="Images/TheCover.png" type="image/png">
+        <script src="https://accounts.google.com/gsi/client"></script>
+        <script src="script.js" defer></script>
+
+    </head>
+    <body>
+        
+        <header>
+            <nav>
+                <table rules="none">
+                    <tr>         
+                        <td align="left">
+                            <img class="logo" src="Images/TheCover.png" alt="Games World" title="Games World">
+                        </td>
+                        <td align="center">
+                            <h1 title="Games World">
+                                Welcome to Games World!
+                            </h1>
+                        </td>
+                        <td align="right">
+                            <div class="top-row">
+                                <a href="https://wa.me/201234567890" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/WhatsappIcon.png" alt="Whatsapp" title="ContactUs"></button></a>
+                                <a href="mailto:abcd@gmail.com" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/GmailIcon.png" alt="Gmail" title="ContactUs"></button></a>
+                                <button class="sign-button" id="signInBtn" >sign in</button>
+                            </div> 
+
+                            <div class="bottom-row">
+                                <a href="index.html"><button class="Button-Word" title="Home">Home</button></a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="menu-btn" id="menuBtn" title="الإعدادات">☰</button>
+                        </td>
+                    </tr> 
+                </table>
+            </nav>
+        </header>
+        
+        <section class="cards-box">
+            <a href="ark.html" class="card-link">
+                <article class="card">
+                    <img src="Images/Ark.png" alt="Ark Survival Evolved">
+                    <h3>Ark Survival Evolved</h3>
+                    <p> لعبه من العاب البقاء حول الديناصورات و محاولت العيش و تطوير الاسلحه و ترويض الديناصورات.</p>
+                    <span class="meta">29 أغسطس 2017</span>
+                </article>
+            </a>
+            <a href="valorant.html" class="card-link">
+                <article class="card">
+                    <img src="Images/Valorant.png" alt="Valorant">
+                    <h3>Valorant</h3>
+                    <p>لعبه من منظور الشخص الاول و تعدمت على الاسلحه و المهارات لك عدت عملاء لكل عميل مهارات خاصه  و بها اربع وضائف لكل مجموعت عملاء.</p>
+                    <span class="meta">2 يونيو 2020</span>
+                </article>
+            </a>
+            <a href="minecraft.html" class="card-link">
+                <article class="card">
+                    <img src="Images/minecraft.png" alt="Minecraft">
+                    <h3>Minecraft</h3>
+                    <p>لعبت من العاب SandBox عالم مفتوح تفاعلى و من العاب البقاء هدف العبه هو تطوير معداتك و استكشاف الكهوف و البقاء على قيد الحياه و مواجهت تنين النزر لتنهى العبه.</p>
+                    <span class="meta">18 نوفمبر 2011</span>
+                </article>
+            </a>
+            <a href="poppyplaytime.html" class="card-link">
+                <article class="card">
+                    <img src="Images/PoppyPlayTime.png" alt="PoppyPlayTime">
+                    <h3>PoppyPlayTime</h3>
+                    <p>لعبه من نوع الرعب انت شخصيه فى مصنع بلاي تايم كو كنت موضف سابق فى الشركه بعد مرور عشر سنين من اختفاء العمال فى ضروف غامضه تتلقا رساله معا صورت زهرت و شريط فيدو وعبارة: "الجميع يظن أن الموظفين اختفوا... نحن ما زلنا هنا. ابحث عن الزهرة".</p>
+                    <span class="meta">12 أكتوبر 2021</span>
+                </article>
+            </a>
+        </section>
+       
+        <footer align="Center">
+            <p>تم استخدام عدت ادوات لتصميم هذا الموقع
+                <br>
+                visual studio code: لتحرير
+                <br>
+                photopea and canva:لتعدير الصور
+                <br>
+                Html, Css, JavaScript: لتصميم الموقع
+                <br>
+                Google Sign In: لتسجيل الدخول
+                <br>
+               <span class="sorry"> نظرا لقلت الوقت لانى لم احضر لبضعت ايام و سبب هذا جهلى بى ميعاد التقديم فا حاولت ان افعل ما بى وسعى فى 3 ايام الباقيه و اسف على قلت الابداع فى التصميم و انا اتحمل كامل المسؤليه و شكرا</span>
+            </p>
+            <p>© 2026 Games World. All rights reserved.</p>
+        </footer>
+        <aside class="settings-panel" id="settingsPanel">
+            <h4>الإعدادات</h4>
+            <label for="bgColor">لون الخلفية</label>
+            <input type="color" id="bgColor" value="#0b0f1a">
+        </aside>
+    </body> 
+</html>
+let tokenClient;
+
+window.onload = function () {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: "469256459088-77mf9tno6dgk5fl1pl8sjs83nklchjsa.apps.googleusercontent.com",
+        scope: "openid email profile",
+        callback: handleToken
+    });
+};
+
+document.getElementById("signInBtn").addEventListener("click", function () {
+    tokenClient.requestAccessToken();
+});
+
+async function handleToken(response) {
+    if (response.error) {
+        console.log("حصل خطأ:", response.error);
+        return;
+    }
+
+    const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: "Bearer " + response.access_token }
+    });
+    const user = await res.json();
+
+    const btn = document.getElementById("signInBtn");
+    btn.innerHTML = '<img src="' + user.picture + '" alt="' + user.name + '" referrerpolicy="no-referrer">';
+    btn.title = user.name;
+    btn.classList.add("signed-in");
+}
+
+
+
+const menuBtn = document.getElementById("menuBtn");
+const panel = document.getElementById("settingsPanel");
+const bgColor = document.getElementById("bgColor");
+
+// فتح وقفل المستطيل
+menuBtn.addEventListener("click", function () {
+    panel.classList.toggle("open");
+});
+
+// تغيير لون الخلفية
+bgColor.addEventListener("input", function () {
+    document.documentElement.style.setProperty("--bg", bgColor.value);
+    localStorage.setItem("bg", bgColor.value);
+});
+
+// استرجاع اللون المحفوظ لما الصفحة تفتح
+const saved = localStorage.getItem("bg");
+if (saved) {
+    document.documentElement.style.setProperty("--bg", saved);
+    bgColor.value = saved;
+}
+:root {
+    --bg: #0b0f1a;
+    --surface: #151b2e;
+    --surface-2: #1e2742;
+    --primary: #00ccff;
+    --secondary: #5900ff;
+    --text: #acacac;
+    --muted: #9aa5c4;
+}
+
+body{
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    
+}
+nav table{
+    width: 100%;
+    border-bottom: 1px solid #000000;
+    background: linear-gradient(0deg, rgb(89, 0, 255), rgb(0, 204, 255));
+}
+nav img{
+    height: 80px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+nav div.top-row{
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+nav img.logo{
+    margin-left: 100px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+nav button.Button-Photo{ 
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: 15px;
+
+}
+nav button.sign-button{
+    margin-left: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    vertical-align: top;
+    margin-top: 10px;
+    user-select: none;
+}
+
+nav button.sign-button.signed-in {
+    border: none;
+    padding: 0;
+    background: none;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: default;
+   margin-top: -1px;
+}
+
+nav button.sign-button.signed-in img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    
+}
+
+nav div.bottom-row{
+    
+    margin-right: 10px;
+}
+
+
+nav button.Button-Word {
+    position: relative;
+    border: none;
+    margin-top: 20px;
+    font-size: 20px;
+    background: none;
+    color: var(--text);
+    font-family: "Orbitron", sans-serif;
+    user-select: none;
+
+    background-image: linear-gradient(white, white);
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    background-size: 0% 1px;
+
+    transition: background-size 0.3s ease, color 0.5s ease, font-size 0.5s ease;
+}
+
+h1 {
+    color: var(--primary);
+    text-shadow: 0 0 12px rgba(0, 204, 255, 0.6);
+    user-select: none;
+}
+
+nav button.Button-Word::before,
+nav button.Button-Word::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 0;
+    background-color: white;
+    transition: height 0.3s ease;
+}
+
+nav button.Button-Word::before { left: 0; }
+nav button.Button-Word::after  { right: 0; }
+
+nav button.Button-Word:hover {
+    background-size: 100% 1px;
+    font-size: 30px;
+    color: white;
+}
+
+nav button.Button-Word:hover::before,
+nav button.Button-Word:hover::after {
+    height: 100%;
+    transition: height 0.3s ease 0.3s;
+}
+nav button.Button-Photo img{
+  width: 30px;
+  height: 30px;
+}
+
+/* صندوق الكروت */
+.cards-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    direction: rtl;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+
+    border-radius: 12px;
+    background-color: var(--surface);
+    box-shadow: none;
+}
+
+/* الكارت */
+.card {
+    background: #1e2742;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: var(--surface-2);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    height: 100%;
+    box-sizing: border-box;
+    
+}
+
+/* الصورة */
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* العنوان */
+.card h3 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+/* الشرح */
+.card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* التاريخ */
+.card .meta {
+    display: block;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+    color: var(--muted);
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+/* رابط الكارت */
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card:hover {
+    border-color: var(--primary);
+}
+
+.sorry{
+    
+    font-size: 24px;
+    color: #ff0000;
+}
+
+.Video-Show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer{
+    color: var(--muted);
+    border-top: 1px solid var(--secondary);
+    padding: 20px;
+    text-align: center;
+    user-select: none;
+}
+
+/* زرار الشورط */
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    vertical-align: top;
+}
+
+/* المستطيل الصغير */
+.settings-panel {
+    position: fixed;
+    top: 80px;
+    right: 0;
+    width: 200px;
+    padding: 15px;
+    background-color: #151b2e;
+    color: white;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.4);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+/* لما يتفتح */
+.settings-panel.open {
+    transform: translateX(0);
+}
+
+.settings-panel h4 {
+    margin: 0 0 12px;
+}
+
+.settings-panel label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.settings-panel input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="My Website :D">
+
+        <!--Web Version-->
+        <meta name="version" content="v1.0">
+
+        <title>Valorant - Games World</title>
+        <!--Fontl Link-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <!--Styel File-->
+        <link rel="stylesheet" href="Styel.Css">
+        <link rel="icon" href="Images/TheCover.png" type="image/png">
+        <script src="https://accounts.google.com/gsi/client"></script>
+        <script src="script.js" defer></script>
+
+    </head>
+    <body> 
+        <header>
+            <nav>
+                <table rules="none">
+                    <tr>         
+                        <td align="left">
+                            <img class="logo" src="Images/TheCover.png" alt="Games World" title="Games World">
+                        </td>
+                        <td align="center">
+                            <h1 title="Games World">
+                                Welcome to Games World!
+                            </h1>
+                        </td>
+                        <td align="right">
+                            <div class="top-row">
+                                <a href="https://wa.me/201234567890" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/WhatsappIcon.png" alt="Whatsapp" title="ContactUs"></button></a>
+                                <a href="mailto:abcd@gmail.com" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/GmailIcon.png" alt="Gmail" title="ContactUs"></button></a>
+                                <button class="sign-button" id="signInBtn" >sign in</button>
+                            </div> 
+
+                            <div class="bottom-row">
+                                <a href="Photos.Html"><button class="Button-Word" title="Photos">Photos</button></a>
+                                <a href="Home.html"><button class="Button-Word" title="Home">Home</button></a>
+                            </div>
+                        </td>
+                        
+                    </tr> 
+                </table>
+            </nav>
+        </header>
+       
+        <section class="Video-Show">
+            <h1>Valorant</h1>
+            <iframe  width="800" height="450"
+                src="https://www.youtube.com/embed/e_E9W2vsRbQ"
+                title="Valorant"
+                allowfullscreen>
+            </iframe>
+        </section>
+        
+        <footer align="Center">
+            <p>تم استخدام عدت ادوات لتصميم هذا الموقع
+                <br>
+                visual studio code: لتحرير
+                <br>
+                photopea and canva:لتعدير الصور
+                <br>
+                Html, Css, JavaScript: لتصميم الموقع
+                <br>
+                Google Sign In: لتسجيل الدخول
+            </p>
+            <p>© 2024 Games World. All rights reserved.</p>
+
+        </footer>
+    </body> 
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="My Website :D">
+
+        <!--Web Version-->
+        <meta name="version" content="v1.0">
+
+        <title>Minecraft - Games World</title>
+        <!--Fontl Link-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <!--Styel File-->
+        <link rel="stylesheet" href="Styel.Css">
+        <link rel="icon" href="Images/TheCover.png" type="image/png">
+        <script src="https://accounts.google.com/gsi/client"></script>
+        <script src="script.js" defer></script>
+
+    </head>
+    <body> 
+        <header>
+            <nav>
+                <table rules="none">
+                    <tr>         
+                        <td align="left">
+                            <img class="logo" src="Images/TheCover.png" alt="Games World" title="Games World">
+                        </td>
+                        <td align="center">
+                            <h1 title="Games World">
+                                Welcome to Games World!
+                            </h1>
+                        </td>
+                        <td align="right">
+                            <div class="top-row">
+                                <a href="https://wa.me/201234567890" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/WhatsappIcon.png" alt="Whatsapp" title="ContactUs"></button></a>
+                                <a href="mailto:abcd@gmail.com" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/GmailIcon.png" alt="Gmail" title="ContactUs"></button></a>
+                                <button class="sign-button" id="signInBtn" >sign in</button>
+                            </div> 
+
+                            <div class="bottom-row">
+                                <a href="Photos.Html"><button class="Button-Word" title="Photos">Photos</button></a>
+                                <a href="Home.html"><button class="Button-Word" title="Home">Home</button></a>
+                            </div>
+                        </td>
+                        
+                    </tr> 
+                </table>
+            </nav>
+        </header>
+       
+        <section class="Video-Show">
+            <h1>Minecraft</h1>
+            <iframe  width="800" height="450"
+                src="https://www.youtube.com/embed/MmB9b5njVbA"
+                title="Minecraft"
+                allowfullscreen>
+            </iframe>
+        </section>
+        
+        <footer align="Center">
+            <p>تم استخدام عدت ادوات لتصميم هذا الموقع
+                <br>
+                visual studio code: لتحرير
+                <br>
+                photopea and canva:لتعدير الصور
+                <br>
+                Html, Css, JavaScript: لتصميم الموقع
+                <br>
+                Google Sign In: لتسجيل الدخول
+            </p>
+            <p>© 2024 Games World. All rights reserved.</p>
+
+        </footer>
+    </body> 
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="My Website :D">
+
+        <!--Web Version-->
+        <meta name="version" content="v1.0">
+
+        <title>PoppyPlayTime - Games World</title>
+        <!--Fontl Link-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <!--Styel File-->
+        <link rel="stylesheet" href="Styel.Css">
+        <link rel="icon" href="Images/TheCover.png" type="image/png">
+        <script src="https://accounts.google.com/gsi/client"></script>
+        <script src="script.js" defer></script>
+
+    </head>
+    <body> 
+        <header>
+            <nav>
+                <table rules="none">
+                    <tr>         
+                        <td align="left">
+                            <img class="logo" src="Images/TheCover.png" alt="Games World" title="Games World">
+                        </td>
+                        <td align="center">
+                            <h1 title="Games World">
+                                Welcome to Games World!
+                            </h1>
+                        </td>
+                        <td align="right">
+                            <div class="top-row">
+                                <a href="https://wa.me/201234567890" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/WhatsappIcon.png" alt="Whatsapp" title="ContactUs"></button></a>
+                                <a href="mailto:abcd@gmail.com" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/GmailIcon.png" alt="Gmail" title="ContactUs"></button></a>
+                                <button class="sign-button" id="signInBtn" >sign in</button>
+                            </div> 
+
+                            <div class="bottom-row">
+                                <a href="Photos.Html"><button class="Button-Word" title="Photos">Photos</button></a>
+                                <a href="Home.html"><button class="Button-Word" title="Home">Home</button></a>
+                            </div>
+                        </td>
+                        
+                    </tr> 
+                </table>
+            </nav>
+        </header>
+       
+        <section class="Video-Show">
+            <h1>PoppyPlayTime</h1>
+            <iframe  width="800" height="450"
+                src="https://www.youtube.com/embed/xMQm8ubM-Cw"
+                title="PoppyPlayTime"
+                allowfullscreen>
+            </iframe>
+        </section>
+        
+        <footer align="Center">
+            <p>تم استخدام عدت ادوات لتصميم هذا الموقع
+                <br>
+                visual studio code: لتحرير
+                <br>
+                photopea and canva:لتعدير الصور
+                <br>
+                Html, Css, JavaScript: لتصميم الموقع
+                <br>
+                Google Sign In: لتسجيل الدخول
+            </p>
+            <p>© 2024 Games World. All rights reserved.</p>
+
+        </footer>
+    </body> 
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="My Website :D">
+
+        <!--Web Version-->
+        <meta name="version" content="v1.0">
+
+        <title>Ark Survival Evolved - Games World</title>
+        <!--Fontl Link-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <!--Styel File-->
+        <link rel="stylesheet" href="Styel.Css">
+        <link rel="icon" href="Images/TheCover.png" type="image/png">
+        <script src="https://accounts.google.com/gsi/client"></script>
+        <script src="script.js" defer></script>
+
+    </head>
+    <body> 
+        <header>
+            <nav>
+                <table rules="none">
+                    <tr>         
+                        <td align="left">
+                            <img class="logo" src="Images/TheCover.png" alt="Games World" title="Games World">
+                        </td>
+                        <td align="center">
+                            <h1 title="Games World">
+                                Welcome to Games World!
+                            </h1>
+                        </td>
+                        <td align="right">
+                            <div class="top-row">
+                                <a href="https://wa.me/201234567890" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/WhatsappIcon.png" alt="Whatsapp" title="ContactUs"></button></a>
+                                <a href="mailto:abcd@gmail.com" target="_blank" title="ContactUS"><button class="Button-Photo"><img src="Images/GmailIcon.png" alt="Gmail" title="ContactUs"></button></a>
+                                <button class="sign-button" id="signInBtn" >sign in</button>
+                            </div> 
+
+                            <div class="bottom-row">
+                                <a href="Photos.Html"><button class="Button-Word" title="Photos">Photos</button></a>
+                                <a href="Home.html"><button class="Button-Word" title="Home">Home</button></a>
+                            </div>
+                        </td>
+                        
+                    </tr> 
+                </table>
+            </nav>
+        </header>
+       
+        <section class="Video-Show">
+            <h1>Ark Survival Evolved</h1>
+            <iframe  width="800" height="450"
+                src="https://www.youtube.com/embed/5fIAPcVdZO8"
+                title=" Ark Survival Evolved"
+                allowfullscreen>
+            </iframe>
+        </section>
+        
+        <footer align="Center">
+            <p>تم استخدام عدت ادوات لتصميم هذا الموقع
+                <br>
+                visual studio code: لتحرير
+                <br>
+                photopea and canva:لتعدير الصور
+                <br>
+                Html, Css, JavaScript: لتصميم الموقع
+                <br>
+                Google Sign In: لتسجيل الدخول
+            </p>
+            <p>© 2024 Games World. All rights reserved.</p>
+
+        </footer>
+    </body> 
+</html>
